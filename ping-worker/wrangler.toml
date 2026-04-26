@@ -1,0 +1,9 @@
+name = "supabase-ping"
+main = "index.js"
+compatibility_date = "2024-01-01"
+
+[triggers]
+crons = ["0 0 */3 * *"]
+
+[vars]
+SUPABASE_URL = "https://uomnrqxmuyzzhjklprnm.supabase.co"

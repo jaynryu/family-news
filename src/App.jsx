@@ -535,7 +535,7 @@ function Timeline({ posts, onLike, onComment, onDelete, filter }) {
 }
 
 // ---------- Composer ----------
-function Composer({ onSubmit }) {
+function Composer({ onSubmit, onClose }) {
   const [author, setAuthor] = useState('me')
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
@@ -564,6 +564,7 @@ function Composer({ onSubmit }) {
     await onSubmit({ author, title, body, tag, photoFiles })
     setTitle(''); setBody(''); setPhotoFiles([]); setPreviews([]); setTag('DAILY')
     setSubmitting(false)
+    onClose?.()
   }
 
   return (
@@ -575,6 +576,14 @@ function Composer({ onSubmit }) {
       }}>
         <Washi color="#ffd166" w={140} rot={-4} style={{ position: 'absolute', top: -12, left: 30 }} />
         <Washi color="#90e0ef" w={100} rot={6} style={{ position: 'absolute', top: -10, right: 40 }} />
+        {onClose && (
+          <button type="button" onClick={onClose} style={{
+            position: 'absolute', top: 8, right: 8,
+            fontFamily: "'Anton',sans-serif", fontSize: 16,
+            border: '2px solid #1a1a1a', background: '#fffaf0',
+            width: 32, height: 32, cursor: 'pointer', lineHeight: '28px',
+          }}>✕</button>
+        )}
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
           <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: 12, letterSpacing: 2, color: '#3a4a6b', alignSelf: 'center', marginRight: 6 }}>BYLINE:</span>
@@ -670,6 +679,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
   const [lightbox, setLightbox] = useState(null)
+  const [showComposer, setShowComposer] = useState(false)
 
   useEffect(() => {
     loadPosts()
@@ -770,9 +780,31 @@ export default function App() {
               <Timeline posts={posts} onLike={handleLike} onComment={handleComment} onDelete={handleDelete} filter={filter} />
             </>
         }
-        <Composer onSubmit={handleSubmit} />
         <Footer />
       </div>
+      <button
+        onClick={() => setShowComposer(true)}
+        style={{
+          position: 'fixed', bottom: 32, right: 32, zIndex: 100,
+          fontFamily: "'Anton',sans-serif", fontSize: 18, letterSpacing: 2,
+          border: '3px solid #1a1a1a', background: '#ff6b35', color: '#fffaf0',
+          padding: '12px 20px', cursor: 'pointer', boxShadow: '4px 4px 0 #1a1a1a',
+        }}
+      >✏ 새소식 올리기</button>
+      {showComposer && (
+        <div
+          onClick={() => setShowComposer(false)}
+          style={{
+            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)',
+            zIndex: 200, display: 'flex', alignItems: 'flex-start',
+            justifyContent: 'center', padding: '40px 16px', overflowY: 'auto',
+          }}
+        >
+          <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 920 }}>
+            <Composer onSubmit={handleSubmit} onClose={() => setShowComposer(false)} />
+          </div>
+        </div>
+      )}
       <Lightbox photo={lbPhoto} onClose={() => setLightbox(null)} onNext={next} onPrev={prev} />
     </div>
   )

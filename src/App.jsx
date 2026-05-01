@@ -568,11 +568,11 @@ function Composer({ onSubmit, onClose }) {
   }
 
   return (
-    <section style={{ maxWidth: 920, margin: '0 auto 80px', padding: '0 24px' }}>
+    <section style={{ maxWidth: 920, margin: onClose ? '0 auto' : '0 auto 80px', padding: onClose ? '0' : '0 24px' }}>
       <SectionHeading kicker="WRITE-IN" title="새 소식 올리기" subtitle="add to the front page" />
       <form onSubmit={handleSubmit} style={{
         marginTop: 24, background: '#fffaf0', border: '4px solid #1a1a1a',
-        padding: 24, position: 'relative', boxShadow: `10px 10px 0 ${m.color}`
+        padding: onClose ? 14 : 24, position: 'relative', boxShadow: `10px 10px 0 ${m.color}`
       }}>
         <Washi color="#ffd166" w={140} rot={-4} style={{ position: 'absolute', top: -12, left: 30 }} />
         <Washi color="#90e0ef" w={100} rot={6} style={{ position: 'absolute', top: -10, right: 40 }} />
@@ -589,8 +589,8 @@ function Composer({ onSubmit, onClose }) {
           <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: 12, letterSpacing: 2, color: '#3a4a6b', alignSelf: 'center', marginRight: 6 }}>BYLINE:</span>
           {FAMILY.map(f => (
             <button key={f.id} type="button" onClick={() => setAuthor(f.id)} style={{
-              fontFamily: "'Anton',sans-serif", fontSize: 18, letterSpacing: 1,
-              border: '2px solid #1a1a1a', padding: '4px 12px', cursor: 'pointer',
+              fontFamily: "'Anton',sans-serif", fontSize: 14, letterSpacing: 1,
+              border: '2px solid #1a1a1a', padding: '3px 9px', cursor: 'pointer',
               background: author === f.id ? f.color : '#fffaf0',
               color: author === f.id ? '#fffaf0' : '#1a1a1a'
             }}>{f.emoji} {f.name}</button>
@@ -601,8 +601,8 @@ function Composer({ onSubmit, onClose }) {
           <span style={{ fontFamily: "'Courier Prime',monospace", fontSize: 12, letterSpacing: 2, color: '#3a4a6b', alignSelf: 'center', marginRight: 6 }}>SECTION:</span>
           {TAGS.map(t => (
             <button key={t} type="button" onClick={() => setTag(t)} style={{
-              fontFamily: "'Bebas Neue',sans-serif", fontSize: 13, letterSpacing: 3,
-              border: '2px solid #1a1a1a', padding: '3px 10px', cursor: 'pointer',
+              fontFamily: "'Bebas Neue',sans-serif", fontSize: 11, letterSpacing: 2,
+              border: '2px solid #1a1a1a', padding: '2px 7px', cursor: 'pointer',
               background: tag === t ? '#1a1a1a' : '#fffaf0',
               color: tag === t ? '#fffaf0' : '#1a1a1a'
             }}>#{t}</button>
@@ -612,14 +612,14 @@ function Composer({ onSubmit, onClose }) {
         <input value={title} onChange={e => setTitle(e.target.value)} placeholder="헤드라인 · headline"
           style={{
             width: '100%', border: 'none', borderBottom: '3px solid #1a1a1a',
-            fontFamily: "'Playfair Display',serif", fontSize: 30, padding: '6px 0',
+            fontFamily: "'Playfair Display',serif", fontSize: 22, padding: '6px 0',
             background: 'transparent', outline: 'none', marginBottom: 12
           }} />
         <textarea value={body} onChange={e => setBody(e.target.value)} placeholder="오늘 무슨 일이 있었나요? · what happened today?"
           rows={4}
           style={{
             width: '100%', border: '2px dashed #1a1a1a', padding: 12,
-            fontFamily: "'Gowun Dodum', sans-serif", fontSize: 18, background: '#fffdf6',
+            fontFamily: "'Gowun Dodum', sans-serif", fontSize: 15, background: '#fffdf6',
             outline: 'none', resize: 'vertical', marginBottom: 14
           }} />
 
@@ -642,14 +642,14 @@ function Composer({ onSubmit, onClose }) {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <button type="button" onClick={() => fileRef.current.click()} style={{
-            fontFamily: "'Anton',sans-serif", fontSize: 18, letterSpacing: 2,
-            border: '2px solid #1a1a1a', background: '#fffaf0', padding: '6px 14px', cursor: 'pointer'
+            fontFamily: "'Anton',sans-serif", fontSize: 14, letterSpacing: 2,
+            border: '2px solid #1a1a1a', background: '#fffaf0', padding: '5px 10px', cursor: 'pointer'
           }}>📷 사진 추가 · ADD PHOTO</button>
           <input ref={fileRef} type="file" accept="image/*" multiple onChange={handleFileChange} style={{ display: 'none' }} />
           <button type="submit" disabled={submitting} style={{
-            fontFamily: "'Anton',sans-serif", fontSize: 24, letterSpacing: 3,
+            fontFamily: "'Anton',sans-serif", fontSize: 18, letterSpacing: 3,
             border: '3px solid #1a1a1a', background: submitting ? '#ccc' : '#ff6b35', color: '#fffaf0',
-            padding: '8px 24px', cursor: submitting ? 'not-allowed' : 'pointer', boxShadow: '4px 4px 0 #1a1a1a'
+            padding: '6px 18px', cursor: submitting ? 'not-allowed' : 'pointer', boxShadow: '4px 4px 0 #1a1a1a'
           }}>{submitting ? '업로드 중...' : '발행하기 · PUBLISH'}</button>
         </div>
       </form>
@@ -795,9 +795,9 @@ export default function App() {
         <div
           onClick={() => setShowComposer(false)}
           style={{
-            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.65)',
+            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.65)',
             zIndex: 200, display: 'flex', alignItems: 'flex-start',
-            justifyContent: 'center', padding: '40px 16px', overflowY: 'auto',
+            justifyContent: 'center', padding: '24px 12px', overflowY: 'auto',
           }}
         >
           <div onClick={e => e.stopPropagation()} style={{ width: '100%', maxWidth: 920 }}>
